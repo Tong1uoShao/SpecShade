@@ -67,7 +67,9 @@ ax.plot(angles, s_theta, lw=0.7, color="#1f5fbf")
 ax.set_xlim(0, 360); ax.set_xticks([0, 120, 240, 360]); ax.set_xlabel(r"angle $\theta$ (deg)", fontsize=8)
 ax.set_ylabel(r"$S(\theta)$", fontsize=8); axb = ax
 k = int(np.argmax(s_theta))
-ax.annotate(f"{angles[k]:.0f}$^\\circ$", (angles[k], s_theta[k]), xytext=(150, s_theta[k] * 0.97), fontsize=7.5,
+lo, hi = float(np.min(s_theta)), float(np.max(s_theta))
+ax.set_ylim(lo - 0.05 * (hi - lo), hi + 0.22 * (hi - lo))          # headroom so that the peak label stays clear of the frame
+ax.annotate(f"{angles[k]:.0f}$^\\circ$", (angles[k], s_theta[k]), xytext=(150, hi), fontsize=7.5, va="center",
             arrowprops=dict(arrowstyle="-", lw=0.5))
 ax = fig.add_subplot(gs[1, 3:6])
 ax.imshow(M, cmap="magma", extent=[-32, 32, 32, -32]); ax.set_xticks([-32, 0, 32]); ax.set_yticks([-32, 0, 32])

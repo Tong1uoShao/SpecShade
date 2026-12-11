@@ -1,6 +1,6 @@
 # SpecShade
 
-Code for **SpecShade: Training-Free Semantic Watermarking Robust to Regeneration and Geometric Attacks** (Jin Xiao, under review).
+Code for **SpecShade: Training-Free Semantic Watermarking Robust to Image Regeneration and Geometric Attacks** (Xiao Jin, Yuqian Xia and Li Dong, under review).
 
 SpecShade embeds a multi-bit payload into the signs of the Fourier coefficients of the initial noise of a latent diffusion model while keeping their magnitudes, so that the noise stays Gaussian and the diffusion model is used unchanged. Each bit is read by a magnitude-weighted vote over its Fourier coefficients with a payload-agnostic detection score, and a blind self-synchronization that uses the key pattern itself as the template recovers scaling, translation, rotation and reflection before reading. Nothing is trained.
 
@@ -77,9 +77,9 @@ MIT (see `LICENSE`). The official baseline repositories cloned by `scripts/clone
 ## Citation
 
 ```
-@article{xiao2026specshade,
-  title   = {SpecShade: Training-Free Semantic Watermarking Robust to Regeneration and Geometric Attacks},
-  author  = {Xiao, Jin},
+@article{jin2026specshade,
+  title   = {SpecShade: Training-Free Semantic Watermarking Robust to Image Regeneration and Geometric Attacks},
+  author  = {Jin, Xiao and Xia, Yuqian and Dong, Li},
   year    = {2026},
   note    = {under review}
 }
